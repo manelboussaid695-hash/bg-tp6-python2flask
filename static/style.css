@@ -1,0 +1,113 @@
+/* Style général de la page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Boîte blanche qui contient le tableau */
+.conteneur {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    border: 1px solid #ddd;
+}
+
+/* Tableau */
+table {
+    width: 100%;
+    border-collapse: collapse;   /* fusionne les bordures des cellules */
+}
+
+th {
+    background-color: #007bbd;   /* bleu de l'en-tête */
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+td.gauche {
+    text-align: left;
+}
+
+/* Zone de résumé (nombre de lignes, total de points) */
+.resume {
+    display: flex;                    /* place les deux textes sur une même ligne */
+    justify-content: space-between;   /* un à gauche, un à droite */
+    background-color: #eee;
+    padding: 12px;
+    color: #555;
+}
+
+/* Zone des boutons de contrôle, alignés à droite */
+.boutons {
+    text-align: right;
+    padding: 15px;
+}
+
+/* Style commun à tous les boutons */
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    text-decoration: none;   /* enlève le soulignement des liens */
+    cursor: pointer;
+}
+
+/* Couleurs propres à chaque bouton */
+.btn-console   { background-color: #b8860b; }
+.btn-supprimer { background-color: #ff0000; }
+.btn-ajouter   { background-color: #00b300; }
+.btn-bleu      { background-color: #0a6ebd; padding: 12px 28px; font-size: 16px; }
+
+/* Cartes des pages formAdd, formDelete et dataJson */
+.carte {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border: 2px solid #333;
+}
+
+/* Un champ = une étiquette + une zone de saisie */
+.champ {
+    margin-bottom: 15px;
+}
+
+.champ label {
+    display: inline-block;
+    width: 80px;
+    font-size: 16px;
+}
+
+.champ input {
+    width: 250px;
+    padding: 6px;
+    border: 1px solid #aaa;
+}
+
+/* Boutons du bas des formulaires */
+.actions {
+    margin-top: 20px;
+}
+
+.actions.droite {
+    text-align: right;
+}
+
+/* Texte JSON : coupe les longues lignes au lieu de déborder */
+.json {
+    word-wrap: break-word;
+    font-family: "Times New Roman", serif;
+    font-size: 14px;
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Encodage UTF-8 pour afficher correctement les accents -->
+    <meta charset="UTF-8">
+    <title>Données JSON</title>
+    <!-- Lien vers le CSS situé dans static/ : url_for génère le bon chemin -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- Carte blanche qui contient le texte JSON et le bouton Retour -->
+<div class="carte">
+
+    <!-- {{ texte_json }} : variable Jinja envoyée par app.py avec render_template -->
+    <!-- Elle contient le JSON des 3 variables : data (la liste persons), lignes et points -->
+    <!-- La classe "json" coupe les longues lignes pour que le texte ne déborde pas -->
+    <p class="json">{{ texte_json }}</p>
+
+    <!-- Zone du bouton, alignée à droite grâce à la classe "droite" -->
+    <div class="actions droite">
+        <!-- Bouton Retour : lien qui ramène à la page d'accueil (route /) -->
+        <a class="btn btn-bleu" href="{{ url_for('index') }}">Retour</a>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="carte">
+
+    <!-- action = route qui reçoit les données ; method="post" = envoi caché dans la requête -->
+    <form action="{{ url_for('addPerson') }}" method="post">
+
+        <!-- L'attribut name est la clé lue dans app.py avec request.form["nom"] -->
+        <div class="champ">
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" required>
+        </div>
+
+        <div class="champ">
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="prenom" required>
+        </div>
+
+        <div class="champ">
+            <label for="points">Points :</label>
+            <input type="number" id="points" name="points" required>
+        </div>
+
+        <div class="actions">
+            <!-- Bouton qui envoie le formulaire vers /addPerson -->
+            <button type="submit" class="btn btn-bleu">Ajouter</button>
+            <!-- Lien qui ramène à l'accueil sans rien envoyer -->
+            <a class="btn btn-bleu" href="{{ url_for('index') }}">Annuler</a>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 Flask - Personnes</title>
+    <!-- Liens vers le CSS situé dans static/ : url_for génère le bon chemin -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="conteneur">
+
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Boucle Jinja : une ligne <tr> par personne de la liste persons -->
+            {% for p in persons %}
+            <tr>
+                <!-- loop.index vaut 1, 2, 3... : le N° est donc calculé dynamiquement -->
+                <td>{{ loop.index }}</td>
+                <td class="gauche">{{ p.nom }}</td>
+                <td class="gauche">{{ p.prenom }}</td>
+                <td>{{ p.points }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Résumé : variables lignes et points envoyées par app.py -->
+    <div class="resume">
+        <span>{{ lignes }} ligne(s)</span>
+        <span>Total point(s)= {{ points }}</span>
+    </div>
+
+    <!-- Boutons de contrôle : chacun est un lien vers une route Flask -->
+    <div class="boutons">
+        <a class="btn btn-console" href="{{ url_for('dataJson') }}">Console Tableau</a>
+        <a class="btn btn-supprimer" href="{{ url_for('formDelete') }}">Supprimer</a>
+        <a class="btn btn-ajouter" href="{{ url_for('formAdd') }}">Ajouter</a>
+    </div>
+
+</div>
+</body>
+</html>

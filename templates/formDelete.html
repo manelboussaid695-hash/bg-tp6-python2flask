@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Encodage UTF-8 pour afficher correctement les accents -->
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <!-- Lien vers le CSS situé dans static/ : url_for génère le bon chemin -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- Carte blanche qui contient le formulaire de suppression -->
+<div class="carte">
+
+    <!-- action = route /deletePerson qui reçoit les données ; method="post" = envoi caché dans la requête -->
+    <form action="{{ url_for('deletePerson') }}" method="post">
+
+        <!-- name="id" imposé par l'énoncé : on saisit le N° de la ligne à supprimer -->
+        <!-- app.py lit cette valeur avec request.form["id"] -->
+        <div class="champ">
+            <label for="id">ID :</label>
+            <!-- type="number" et min="1" : seuls les nombres à partir de 1 sont acceptés ; required = champ obligatoire -->
+            <input type="number" id="id" name="id" min="1" required>
+        </div>
+
+        <!-- Boutons de contrôle du formulaire -->
+        <div class="actions">
+            <!-- Bouton qui envoie le formulaire vers /deletePerson -->
+            <button type="submit" class="btn btn-bleu">Supprimer</button>
+            <!-- Lien qui ramène à l'accueil sans rien supprimer -->
+            <a class="btn btn-bleu" href="{{ url_for('index') }}">Annuler</a>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>
